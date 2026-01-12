@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ESP8266 Sensor Monitor</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>🌱 ระบบแสดงค่าจาก ESP8266</h2>
+
+<div class="card">
+  🌡 อุณหภูมิ: <span id="temp">--</span> °C
+</div>
+
+<div class="card">
+  💧 ความชื้น: <span id="humi">--</span> %
+</div>
+
+<div class="card">
+  🌱 ความชื้นดิน: <span id="soil">--</span>
+</div>
+
+<script>
+// 🔧 ใส่
