@@ -10,15 +10,28 @@ body {
   background-color: #f4f4f4;
   padding: 20px;
 }
+
+h2 {
+  text-align: center;
+}
+
 .card {
   background: white;
   padding: 15px;
-  margin: 10px 0;
+  margin: 10px auto;
   border-radius: 8px;
+  max-width: 300px;
+  font-size: 18px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  color: #666;
 }
 </style>
-
 </head>
+
 <body>
 
 <h2>🌱 ระบบแสดงค่าจาก ESP8266</h2>
@@ -35,5 +48,32 @@ body {
   🌱 ความชื้นดิน: <span id="soil">--</span>
 </div>
 
+<div class="footer">
+  อัปเดตทุก 10 วินาที
+</div>
+
 <script>
-// 🔧 ใส่
+// 🔧 ใส่ข้อมูลของคุณตรงนี้
+const CHANNEL_ID = "YOUR_CHANNEL_ID";
+const READ_API_KEY = "YOUR_READ_API_KEY";
+
+function loadData() {
+  fetch(`https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds/last.json?api_key=${READ_API_KEY}`)
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("temp").innerText = data.field1 ?? "--";
+      document.getElementById("humi").innerText = data.field2 ?? "--";
+      document.getElementById("soil").innerText = data.field3 ?? "--";
+    })
+    .catch(error => {
+      console.log("Error:", error);
+    });
+}
+
+// โหลดข้อมูลทุก 10 วินาที
+loadData();
+setInterval(loadData, 10000);
+</script>
+
+</body>
+</html>
